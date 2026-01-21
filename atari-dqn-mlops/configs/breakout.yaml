@@ -1,0 +1,24 @@
+# ================================
+# Breakout Config
+# ================================
+
+env:
+  env_id: "ALE/Breakout-v5"
+
+dqn:
+  # Breakout usually needs more steps
+  max_steps: 3000000
+
+  # Larger buffer helps breakout stability
+  replay_size: 300000
+  start_learning_after_steps: 80000
+
+  # Exploration: slower decay required
+  epsilon_decay_steps: 1500000
+  epsilon_end: 0.05
+
+evaluation:
+  eval_episodes: 100
+
+early_stopping:
+  enabled: false

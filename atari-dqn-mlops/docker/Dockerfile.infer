@@ -1,0 +1,25 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Copy only what inference needs
+COPY api_server ./api_server
+COPY src ./src
+
+# Upgrade pip
+RUN pip install --no-cache-dir --upgrade pip
+
+# Minimal inference deps only
+RUN pip install --no-cache-dir \
+    torch \
+    fastapi \
+    uvicorn \
+    numpy
+
+# Make src importable as "atari_dqn"
+ENV PYTHONPATH=/app/src
+
+EXPOSE 8000
+
+# Run FastAPI app
+CMD ["uvicorn", "api_server.main:app", "--host", "0.0.0.0", "--port", "8000"]

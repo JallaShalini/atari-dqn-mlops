@@ -1,0 +1,42 @@
+env:
+  env_id: "Pong-v5"
+  seed: 42
+  frame_skip: 4
+  stack_frames: 4
+  resize: 84
+  noop_max: 30
+  use_minimal_actions: true
+
+dqn:
+  lr: 0.00025
+  gamma: 0.99
+  batch_size: 32
+
+  replay_size: 100000
+  start_learning_after_steps: 1000
+
+  target_update_steps: 2500
+  train_freq: 4
+
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 100000
+
+  max_steps: 800000
+  reward_clip: true
+  gradient_clip_norm: 10.0
+  loss: "huber"
+
+logging:
+  checkpoint_dir: "artifacts/checkpoints"
+  log_dir: "artifacts/logs/tensorboard"
+  results_dir: "artifacts/results"
+  video_dir: "artifacts/videos"
+  save_every_steps: 50000
+
+evaluation:
+  eval_episodes: 100
+  render: false
+
+early_stopping:
+  enabled: false

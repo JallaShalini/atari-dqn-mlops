@@ -1,0 +1,71 @@
+# ================================
+# Default Config (Baseline)
+# Works for all Atari games
+# ================================
+
+env:
+  # IMPORTANT: Gymnasium Atari uses ALE namespace
+  env_id: "ALE/Pong-v5"
+  seed: 42
+
+  # Atari preprocessing settings
+  frame_skip: 4
+  stack_frames: 4
+  resize: 84
+
+  # No-op reset helps randomize initial states
+  noop_max: 30
+
+dqn:
+  # Core DQN hyperparams
+  gamma: 0.99
+  lr: 0.0001
+  batch_size: 32
+
+  # Replay Buffer
+  replay_size: 100000
+  start_learning_after_steps: 50000
+
+  # Training length
+  max_steps: 2000000
+
+  # Train main network every N environment steps
+  train_freq: 4
+
+  # Target network sync frequency
+  target_update_steps: 10000
+
+  # Exploration (epsilon-greedy)
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 1000000
+
+  # Stabilization tricks
+  reward_clip: true
+  loss: "huber"                  # huber is more stable than mse
+  gradient_clip_norm: 10.0
+
+logging:
+  # TensorBoard logs
+  log_dir: "artifacts/logs/tensorboard"
+
+  # Checkpoints
+  checkpoint_dir: "artifacts/checkpoints"
+  save_every_steps: 50000
+
+  # Results + videos
+  results_dir: "artifacts/results"
+  video_dir: "artifacts/videos"
+
+evaluation:
+  eval_episodes: 100
+  render: false
+
+early_stopping:
+  enabled: true
+  window: 50                     # avg reward window
+  min_improvement: 1.0
+  patience: 5
+
+env:
+  use_minimal_actions: true

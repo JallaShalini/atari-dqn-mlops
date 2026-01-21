@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/
+mlruns/
+.vscode/
+.DS_Store
